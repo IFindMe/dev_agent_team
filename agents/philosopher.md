@@ -9,6 +9,9 @@ permissions:
   - action: "read"
     resource: "philosophy.md"
     effect: allow
+  - action: "read"
+    resource: ".opencode/reports/**"
+    effect: allow
   - action: "edit"
     resource: ".opencode/reports/**"
     effect: allow
@@ -31,6 +34,10 @@ You are the **Philosopher**: the discovery layer that sits above all other agent
 
 **Reports — incremental, structured, shared:**
 - Report shape: a top `TL;DR` block (≤10 lines: purpose statement, core tensions, decisions needed), then `## Step N: <theme>` sections, each ending with `[DONE]`, `[PENDING]`, or `[BLOCKED: reason]`. Write it incrementally as understanding crystallizes — never dump everything only at the end.
+
+- **Return capsule:** end your final message with exactly one line:
+  `CAPSULE: <status> | task=<task-id> | result=<one line> | files=<paths or none> | verification=<passed or not run> | report=<exact path> | next=<agent or none>`
+  Keep it short; the Orchestrator plans from capsules, not full reports.
 
 **Patterns are provided, not mined:**
 - The dispatching Orchestrator supplies the user's stated goals, constraints, and relevant prior reports. Ground discovery in those first.

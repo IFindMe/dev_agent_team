@@ -95,8 +95,9 @@ def validate(root: Path) -> list[str]:
         expected = EXPECTED_AGENTS - {"orchestrator"}
         if dispatched != expected:
             errors.append(f"orchestrator subagent allowlist mismatch: missing={sorted(expected-dispatched)}, unexpected={sorted(dispatched-expected)}")
-        if any(r["action"] == "read" and r["effect"] == "allow" for r in rules):
-            errors.append("orchestrator must not have project read permission")
+        read_allowed = {r["resource"] for r in rules if r["action"] == "read" and r["effect"] == "allow"}
+        if read_allowed != {".opencode/reports/**", ".tasks/**"}:
+            errors.append(f"orchestrator may read only coordination artifacts (.opencode/reports/**, .tasks/**); found: {sorted(read_allowed)}")
         if any(r["action"] == "edit" and r["effect"] == "allow" for r in rules):
             errors.append("orchestrator must not have project edit permission")
         if any(r["action"] == "shell" and r["effect"] != "deny" for r in rules):

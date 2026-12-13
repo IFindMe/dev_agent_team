@@ -105,6 +105,11 @@ def append_event(path: Path, event: dict[str, Any]) -> None:
             os.close(fd)
 
 
+def require_state(path: Path) -> None:
+    if not path.is_file():
+        raise FileNotFoundError(f"workflow not initialized: {path}")
+
+
 def load_state(path: Path) -> dict[str, Any]:
     if not path.is_file():
         raise FileNotFoundError(f"workflow not initialized: {path}")
@@ -247,6 +252,7 @@ def command_add(args: argparse.Namespace) -> None:
     validate_report_path(args.report_path, workflow_id, args.owner, task_id)
     dependencies = [item for value in args.depends_on for item in value.split(",") if item]
     directory, state_path, event_path = paths(Path.cwd(), workflow_id)
+    require_state(state_path)
     with locked(directory):
         data = load_state(state_path)
         existing_errors = validate_state(data, workflow_id)
@@ -285,6 +291,7 @@ def command_status(args: argparse.Namespace) -> None:
     if args.status not in STATUSES:
         raise ValueError(f"invalid status: {args.status}")
     directory, state_path, event_path = paths(Path.cwd(), workflow_id)
+    require_state(state_path)
     with locked(directory):
         data = load_state(state_path)
         existing_errors = validate_state(data, workflow_id)
@@ -319,6 +326,7 @@ def command_status(args: argparse.Namespace) -> None:
 def command_show(args: argparse.Namespace) -> None:
     workflow_id = require_id(args.workflow_id, "workflow ID")
     directory, state_path, _ = paths(Path.cwd(), workflow_id)
+    require_state(state_path)
     with locked(directory):
         data = load_state(state_path)
         errors = validate_state(data, workflow_id)
@@ -330,6 +338,7 @@ def command_show(args: argparse.Namespace) -> None:
 def command_validate(args: argparse.Namespace) -> None:
     workflow_id = require_id(args.workflow_id, "workflow ID")
     directory, state_path, event_path = paths(Path.cwd(), workflow_id)
+    require_state(state_path)
     with locked(directory):
         data = load_state(state_path)
         errors = validate_state(data, workflow_id)

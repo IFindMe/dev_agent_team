@@ -27,6 +27,12 @@ class FrontmatterValidationTests(unittest.TestCase):
             self.assertIn('  - action: "grep"\n    resource: "*"\n    effect: ask', content)
             self.assertNotIn('resource: "git show *"\n    effect: allow', content)
 
+    def test_orchestrator_reads_only_coordination_artifacts(self):
+        content = (ROOT / "agents" / "orchestrator.md").read_text(encoding="utf-8")
+        rules = MODULE.parse_rules(MODULE.extract_frontmatter(content))
+        reads = {r["resource"] for r in rules if r["action"] == "read" and r["effect"] == "allow"}
+        self.assertEqual(reads, {".opencode/reports/**", ".tasks/**"})
+
     def test_permissions_accept_valid_rules(self):
         valid = 'permissions:\n  - action: "*"\n    resource: "*"\n    effect: deny'
         self.assertEqual(

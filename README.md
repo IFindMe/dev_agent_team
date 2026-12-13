@@ -8,7 +8,7 @@ The design goal is not to maximize the number of agents. It is to route each con
 
 | Agent | Responsibility |
 |---|---|
-| `orchestrator` | Primary coordinator; plans and dispatches named specialists |
+| `orchestrator` | Primary coordinator; plans, dispatches named specialists, and integrates their reports |
 | `philosopher` | Clarifies purpose, values, success criteria, and non-goals |
 | `explorer` | Bounded repository and system investigation |
 | `detective` | Root-cause investigation of failures |
@@ -83,6 +83,22 @@ User → Orchestrator → Detective → Builder → Tester → Reviewer
 
 That is an example, not a mandatory pipeline. For a clear, low-risk change, skip discovery and architecture work that is already resolved. For any implementation change, require independent review before acceptance.
 
+### Context model
+
+The team is built for small contexts, not maximum parallelism:
+
+- **Manager layer** (`orchestrator`) keeps only the goal, the plan, the task table, one capsule per dispatch, and open decisions. It reads coordination artifacts (`.opencode/reports/**`, `.tasks/**`), never project source.
+- **Worker layer** (specialists) receives one small brief, does one job, writes one report, and returns one capsule.
+- **Durable layer** (`tasks.json`, reports, `philosophy.md`, project docs) holds detail outside every agent's context.
+
+Every specialist ends its final message with:
+
+```text
+CAPSULE: <status> | task=<id> | result=<one line> | files=<paths or none> | verification=<passed or not run> | report=<exact path> | next=<agent or none>
+```
+
+Briefs point to files by path instead of pasting content. The manager plans from capsules and opens a full report only when a decision requires it.
+
 ### Reports
 
 Each workflow uses one directory:
@@ -152,7 +168,7 @@ GitHub Actions runs the same checks on pushes and pull requests.
 
 ## Security model
 
-Agent permissions are explicitly deny-by-default and role-specific. Read-only agents cannot edit project files. The Orchestrator can launch only the named specialist agents. Shell execution is denied or approval-gated except for narrowly allowlisted metadata-only Git commands and the Tracker state helper. Content-bearing search commands require approval because their command-level permission cannot reliably exclude secret files.
+Agent permissions are explicitly deny-by-default and role-specific. Read-only agents cannot edit project files. The Orchestrator can read only coordination artifacts (reports and task state) and launch only the named specialist agents. Shell execution is denied or approval-gated except for narrowly allowlisted metadata-only Git commands and the Tracker state helper. Content-bearing search commands require approval because their command-level permission cannot reliably exclude secret files.
 
 These controls are defense in depth, not a security sandbox. OpenCode permissions do not replace OS-level isolation, least-privilege accounts, filesystem permissions, containerization, or human review. See [SECURITY.md](SECURITY.md).
 

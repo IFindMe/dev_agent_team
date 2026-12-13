@@ -20,7 +20,7 @@ References:
 
 | Role | Project reads | Project edits | Shell | Subagents |
 |---|---|---|---|---|
-| Orchestrator | Denied | Denied | Denied | Named specialists only; may ask the user clarifying questions |
+| Orchestrator | Coordination artifacts only (`.opencode/reports/**`, `.tasks/**`) | Denied | Denied | Named specialists only; may ask the user clarifying questions |
 | Explorer | Allowed; secrets denied | Report directory only | Approval-gated; read-only Git commands allowlisted | Denied |
 | Detective | Allowed; secrets denied | Report directory only | Approval-gated; read-only Git commands allowlisted | Denied |
 | Architect | Allowed; secrets denied | Report directory only | Approval-gated; read-only Git commands allowlisted | Denied |
@@ -32,7 +32,7 @@ References:
 | Maintainer | Allowed; secrets denied | Approval-gated | Approval-gated | Denied |
 | Writer | Allowed; secrets denied | Documentation paths | Denied | Denied |
 | Tracker | Allowed; secrets denied | Task-state and report paths | Task-state helper; other shell commands approval-gated | Denied |
-| Philosopher | No general repository access | `philosophy.md` and reports | Denied | Denied; may ask the user questions |
+| Philosopher | Reports and `philosophy.md` only | `philosophy.md` and reports | Denied | Denied; may ask the user questions |
 | Workflow Architect | Allowed; secrets denied | Report directory only | Denied | Denied |
 
 ## Important limitations
@@ -45,6 +45,7 @@ References:
 6. **Subagents have their own permissions.** Do not assume a restrictive parent automatically constrains a child; every specialist has its own explicit policy.
 7. **User approvals can broaden access.** Review any persistent/“always” approval carefully; restart or inspect the OpenCode session configuration after changing trust policy.
 8. **Review is not a substitute for tests.** Run deterministic checks and an independent review before accepting implementation changes.
+9. **The Orchestrator reads coordination artifacts, not the project.** It may read reports and task state to plan and integrate; source, configuration, and documentation remain specialist territory.
 
 ## Reporting vulnerabilities
 

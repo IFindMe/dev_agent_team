@@ -33,7 +33,7 @@ python3 .opencode/scripts/task_state.py set-status --workflow-id <id> --task-id 
 python3 .opencode/scripts/task_state.py validate --workflow-id <id>
 ```
 
-For global installations, the helper is at `$XDG_CONFIG_HOME/opencode/scripts/task_state.py` (default `~/.config/opencode/scripts/task_state.py`).
+For global installations, the helper is at `$XDG_CONFIG_HOME/opencode/scripts/task_state.py` (default `~/.config/opencode/scripts/task_state.py`). The Tracker's shell allowlist matches the default global path and the project-local path only; with a custom `XDG_CONFIG_HOME`, use a project-local install.
 
 ## Task record
 

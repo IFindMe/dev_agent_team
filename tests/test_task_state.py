@@ -73,6 +73,10 @@ class TaskStateCLITests(unittest.TestCase):
         self.run_cli("set-status", "--workflow-id", "sample", "--task-id", "T1", "--status", "completed", "--reason", "Tests and review passed")
         self.run_cli("set-status", "--workflow-id", "sample", "--task-id", "T2", "--status", "queued")
 
+    def test_missing_workflow_does_not_create_state_directory(self):
+        self.run_cli("show", "--workflow-id", "missing", expect=1)
+        self.assertFalse((self.root / ".tasks" / "missing").exists())
+
     def test_unsafe_report_path_rejected(self):
         self.init()
         result = self.run_cli(
