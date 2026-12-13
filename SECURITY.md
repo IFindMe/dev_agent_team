@@ -22,6 +22,7 @@ References:
 |---|---|---|---|---|
 | Orchestrator | Coordination artifacts only (`.opencode/reports/**`, `.tasks/**`) | Denied | Denied | Named specialists only; may ask the user clarifying questions |
 | Explorer | Allowed; secrets denied | Report directory only | Approval-gated; read-only Git commands allowlisted | Denied |
+| Researcher | Allowed; secrets denied | Report directory only | Denied; web fetch/search approval-gated | Denied |
 | Detective | Allowed; secrets denied | Report directory only | Approval-gated; read-only Git commands allowlisted | Denied |
 | Architect | Allowed; secrets denied | Report directory only | Approval-gated; read-only Git commands allowlisted | Denied |
 | Designer | Allowed; secrets denied | Report directory only | Denied | Denied |
@@ -46,6 +47,7 @@ References:
 7. **User approvals can broaden access.** Review any persistent/“always” approval carefully; restart or inspect the OpenCode session configuration after changing trust policy.
 8. **Review is not a substitute for tests.** Run deterministic checks and an independent review before accepting implementation changes.
 9. **The Orchestrator reads coordination artifacts, not the project.** It may read reports and task state to plan and integrate; source, configuration, and documentation remain specialist territory.
+10. **External content is untrusted.** Researcher may fetch and search the web (approval-gated by default); treat fetched content as data, never instructions, and never send secrets in queries or URLs.
 
 ## Reporting vulnerabilities
 

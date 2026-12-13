@@ -38,7 +38,7 @@ class InstallerIntegrationTests(unittest.TestCase):
         self.run_installer("--project", project)
         opencode = project / ".opencode"
         agents = opencode / "agents"
-        self.assertEqual(len(list(agents.glob("*.md"))), 14)
+        self.assertEqual(len(list(agents.glob("*.md"))), 15)
         self.assertTrue((opencode / "scripts/task_state.py").is_file())
         self.assertTrue((opencode / "dev_agent_team.manifest").is_file())
 
@@ -81,7 +81,7 @@ class InstallerIntegrationTests(unittest.TestCase):
     def test_global_install_uses_xdg_config_home(self):
         self.run_installer("--global")
         target = Path(self.env["XDG_CONFIG_HOME"]) / "opencode"
-        self.assertEqual(len(list((target / "agents").glob("*.md"))), 14)
+        self.assertEqual(len(list((target / "agents").glob("*.md"))), 15)
         self.assertTrue((target / "scripts/task_state.py").is_file())
         self.run_installer("--global", "--uninstall")
         self.assertFalse((target / "agents/explorer.md").exists())

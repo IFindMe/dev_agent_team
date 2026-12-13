@@ -22,10 +22,20 @@ class FrontmatterValidationTests(unittest.TestCase):
             MODULE.parse_rules(malformed)
 
     def test_read_only_agent_search_requires_approval(self):
-        for agent in ("architect", "builder", "designer", "detective", "explorer", "maintainer", "reviewer", "tester", "toolsmith", "tracker", "workflow-architect", "writer"):
+        for agent in ("architect", "builder", "designer", "detective", "explorer", "maintainer", "researcher", "reviewer", "tester", "toolsmith", "tracker", "workflow-architect", "writer"):
             content = (ROOT / "agents" / f"{agent}.md").read_text(encoding="utf-8")
             self.assertIn('  - action: "grep"\n    resource: "*"\n    effect: ask', content)
             self.assertNotIn('resource: "git show *"\n    effect: allow', content)
+
+    def test_researcher_web_access_is_approval_gated(self):
+        content = (ROOT / "agents" / "researcher.md").read_text(encoding="utf-8")
+        rules = MODULE.parse_rules(MODULE.extract_frontmatter(content))
+        for action in ("webfetch", "websearch"):
+            self.assertTrue(
+                any(r["action"] == action and r["effect"] == "ask" for r in rules),
+                f"{action} must require approval",
+            )
+        self.assertFalse(any(r["action"] == "shell" and r["effect"] == "allow" for r in rules))
 
     def test_orchestrator_reads_only_coordination_artifacts(self):
         content = (ROOT / "agents" / "orchestrator.md").read_text(encoding="utf-8")

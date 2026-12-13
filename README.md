@@ -11,6 +11,7 @@ The design goal is not to maximize the number of agents. It is to route each con
 | `orchestrator` | Primary coordinator; plans, dispatches named specialists, and integrates their reports |
 | `philosopher` | Clarifies purpose, values, success criteria, and non-goals |
 | `explorer` | Bounded repository and system investigation |
+| `researcher` | External technical research with cited sources |
 | `detective` | Root-cause investigation of failures |
 | `architect` | Technical boundaries, ownership, interfaces, and scope |
 | `workflow-architect` | State, transition, dependency, and recovery models |

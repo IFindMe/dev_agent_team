@@ -17,7 +17,7 @@ from typing import Any, Iterator
 
 AGENTS = {
     "architect", "builder", "designer", "detective", "explorer", "maintainer",
-    "orchestrator", "philosopher", "reviewer", "tester", "toolsmith",
+    "orchestrator", "philosopher", "researcher", "reviewer", "tester", "toolsmith",
     "tracker", "workflow-architect", "writer",
 }
 STATUSES = {

@@ -25,7 +25,7 @@
         "title": { "type": "string", "minLength": 1 },
         "objective": { "type": "string", "minLength": 1 },
         "status": { "enum": ["planned", "queued", "running", "waiting_agent", "waiting_tool", "waiting_verification", "blocked", "repairing", "completed", "failed", "cancelled"] },
-        "owner": { "enum": ["architect", "builder", "designer", "detective", "explorer", "maintainer", "orchestrator", "philosopher", "reviewer", "tester", "toolsmith", "tracker", "workflow-architect", "writer"] },
+        "owner": { "enum": ["architect", "builder", "designer", "detective", "explorer", "maintainer", "orchestrator", "philosopher", "researcher", "reviewer", "tester", "toolsmith", "tracker", "workflow-architect", "writer"] },
         "depends_on": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
         "scope": {
           "type": "object",

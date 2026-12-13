@@ -10,10 +10,10 @@ from pathlib import Path
 
 EXPECTED_AGENTS = {
     "architect", "builder", "designer", "detective", "explorer", "maintainer",
-    "orchestrator", "philosopher", "reviewer", "tester", "toolsmith",
+    "orchestrator", "philosopher", "researcher", "reviewer", "tester", "toolsmith",
     "tracker", "workflow-architect", "writer",
 }
-READ_ONLY_ROLES = {"architect", "designer", "detective", "explorer", "reviewer", "workflow-architect"}
+READ_ONLY_ROLES = {"architect", "designer", "detective", "explorer", "researcher", "reviewer", "workflow-architect"}
 
 
 def extract_frontmatter(content: str) -> str:
@@ -214,7 +214,7 @@ def main() -> int:
             print(f"ERROR: {error}", file=sys.stderr)
         print(f"Validation failed: {len(errors)} error(s)", file=sys.stderr)
         return 1
-    print("Validation passed: 14 agents, V2 permissions, routing, package files, and task schema.")
+    print(f"Validation passed: {len(EXPECTED_AGENTS)} agents, V2 permissions, routing, package files, and task schema.")
     return 0
 
 
